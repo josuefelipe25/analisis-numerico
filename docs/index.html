@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisis Numerico</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-dark text-light">
+<div class="container py-4">
+<h1 class="text-center mb-4">Problemas de propagacion del error</h1>
+
+<ul class="nav nav-tabs" id="problemsTab" role="tablist">
+<li class="nav-item">
+  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#p32">Problema 32</button>
+</li>
+<li class="nav-item">
+  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#p36">Problema 36</button>
+</li>
+</ul>
+
+<div class="tab-content mt-4">
+
+<!-- Problema 32 -->
+<div class="tab-pane fade show active" id="p32">
+<h3>Problema 32 – Decaimiento de Carbono-14</h3>
+<p>Se toma una muestra de carbono-14 de los antiguos restos de Acahualinca, Nicaragua. Se observa que conserva el 77.45% del carbono original. La vida media del carbono-14 es de 5730 años. Se desea estimar la edad de la huella.</p>
+
+<div class="formula">$$ f(t) = f(0) e^{kt} $$</div>
+<p>Donde \(f(0)\) es la cantidad inicial y \(k\) la constante de decaimiento.</p>
+
+<div class="card bg-secondary text-white mb-3">
+  <div class="card-body">
+    <h5 class="card-title">Datos y resultados</h5>
+    <p id="carbonData"></p>
+  </div>
+</div>
+
+<div class="row align-items-center">
+  <div class="col-6">
+    <canvas id="carbonChart" width="300" height="200"></canvas>
+    <button class="btn btn-primary mt-2" onclick="simulateCarbon()">Simular</button>
+  </div>
+  <div class="col-6 d-flex justify-content-center">
+    <svg id="carbonAtom" width="120" height="120">
+      <circle cx="60" cy="60" r="15" fill="gray"/>
+      <circle class="electron" cx="60" cy="30" r="6" fill="blue"/>
+      <circle class="electron" cx="90" cy="60" r="6" fill="blue"/>
+      <circle class="electron" cx="60" cy="90" r="6" fill="blue"/>
+      <circle class="electron" cx="30" cy="60" r="6" fill="blue"/>
+    </svg>
+  </div>
+</div>
+</div>
+
+<!-- Problema 36 -->
+<div class="tab-pane fade" id="p36">
+<h3>Problema 36 – Enfriamiento de Newton</h3>
+<p>Un oficial de policía llega a un hotel y encuentra un cuerpo con temperatura de 79.5°F. Una hora después mide 78°F. La temperatura normal del cuerpo era 98.6°F y la habitación tiene temperatura constante de 69°F. Determinar la hora de la muerte.</p>
+
+<div class="formula">$$ T(t) = T_s + (T_0 - T_s) e^{-kt} $$</div>
+
+<div class="card bg-secondary text-white mb-3">
+  <div class="card-body">
+    <h5 class="card-title">Datos y resultados</h5>
+    <p id="coolingData"></p>
+  </div>
+</div>
+
+<div class="row align-items-center">
+  <div class="col-6">
+    <canvas id="coolingChart" width="300" height="200"></canvas>
+    <button class="btn btn-primary mt-2" onclick="simulateCooling()">Simular</button>
+  </div>
+  <div class="col-6 d-flex justify-content-center">
+    <svg id="clock" width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="58" stroke="white" stroke-width="2" fill="black"/>
+      <line id="hourHand" x1="60" y1="60" x2="60" y2="35" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <line id="minuteHand" x1="60" y1="60" x2="60" y2="25" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="3" fill="white"/>
+    </svg>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
